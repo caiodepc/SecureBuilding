@@ -1,0 +1,798 @@
+EXTRACTION TEXTUELLE DU PDF ORIGINAL — la mise en page, les illustrations et les tableaux doivent être vérifiés dans le PDF.
+
+<PARSED TEXT FOR PAGE: 1 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                  SECUREBUILDING • V1.1
+
+
+
+
+ MINES SAINT-ÉTIENNE / ISMIN 2A
+
+
+
+
+ SecureBuilding
+ Cahier des charges fonctionnel
+ Version 1.1 — Périmètre académique recentré
+
+
+
+   Référence                             Description
+
+   Sujet C                               Logiciel de gestion d’un bâtiment sécurisé (aspect matériel et logiciel)
+
+   Enseignement                          Modélisation UML — Florent Duchiron
+
+   Équipe                                Trois étudiants ; noms à renseigner
+
+   Date                                  16 décembre 2026
+
+   Échéance                              7 janvier 2027, avant 16 h 00 — dépôt e-campus
+
+   Statut                                Proposition interne révisée ; validation collective requise
+
+
+
+
+   Finalité. Définir un système proportionné au projet UML, avec des règles vérifiables et des
+   comportements cohérents, sans réaliser les modèles définitifs ni le logiciel. La V1.0 est conservée comme
+   référence étendue ; la V1.1 devient la base de travail proposée pour les étapes suivantes après
+   approbation.
+
+ Document interne distinct du rapport académique final (1 500 mots maximum).
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                       01
+<PARSED TEXT FOR PAGE: 2 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                    SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 02
+
+
+ Résumé et cadre académique
+ SecureBuilding contrôle les entrées dans les zones privées et restreintes d’un bâtiment de bureaux et de
+ recherche. Le logiciel central vérifie les badges RFID et les droits, commande les serrures, traite les
+ observations des capteurs et permet aux agents de traiter les alarmes. L’administrateur gère les utilisateurs
+ et les règles d’accès ; le journal conserve les faits essentiels. En situation dégradée, aucune nouvelle entrée
+ affectée n’est autorisée sans décision valide. L’évacuation physique reste indépendante du logiciel.
+
+ Objectif pédagogique et livrables [R1]
+ Modéliser intégralement les aspects statiques et dynamiques retenus. Le rapport PDF contient les noms des
+ étudiants, les diagrammes et leurs justifications (1 500 mots au total ; 200 mots maximum par explication de
+ diagramme). L’archive C++ compilable comprend les .h, les .cpp constituant le squelette des méthodes et le
+ main.cpp instanciant les objets concrets pertinents. Les quatre familles de diagrammes obligatoires sont cas
+ d’utilisation, classes, séquence OU communication, états-transitions. Le déploiement est recommandé ici
+ pour la dimension matérielle. StarUML est un choix de travail, non une obligation.
+
+   Réf.              Sources de référence
+
+   [R1]              Projets2027.pdf, p. 1–4 : consignes, livrables, barème, sujet C.
+
+   [R2]              CoursUML_etudiant (1).pdf, p. 3 et 76 : qualités du logiciel, passage UML–C++.
+
+   [R3]              guide_starUML (1).pdf, p. 8, 11–12 : génération et frontière du système.
+
+   [R4]              SecureBuilding_Definicao_Projeto_UML(1).pdf, p. 1–3 : architecture, modules et roadmap.
+
+   [R5]              SecureBuilding — CdCF V1.0, 16/12/2026 : base révisée et identifiants historiques.
+
+
+
+ Organisation de la V1.1
+ P. 3–5 : périmètre, exploitation, architecture et profils ; p. 6–7 : règles métier ; p. 8–10 : scénarios ; p. 11 : états et défauts ;
+ p. 12–13 : besoins et exigences ; p. 14 : traçabilité ; p. 15 : décisions et changements ; p. 16 : faisabilité, synthèse et
+ validation.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                                 02
+<PARSED TEXT FOR PAGE: 3 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                   SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 03
+
+
+ Périmètre et exploitation
+ Contexte proposé : petit bâtiment de bureaux et de recherche. Trois zones internes et une zone extérieure
+ suffisent à illustrer des droits distincts. L’accueil est ouvert selon une politique simple ; ses portes ne sont
+ pas automatisées par SecureBuilding. Les personnes sont salariés, chercheurs, techniciens et visiteurs
+ éventuels, sans profil visiteur dédié.
+
+   Zone                                          Accès de référence
+
+   Z0 — Extérieur                                Hors bâtiment.
+
+   Z1 — Accueil public                           Accès libre pendant l’ouverture ; gestion physique hors périmètre.
+
+   Z2 — Bureaux privés                           Depuis Z1 : badge valide, rôle autorisé et horaire permis.
+
+   Z3 — Laboratoire restreint                    Depuis Z2 : badge valide, permission de zone et horaire permis.
+
+
+ Les retours Z3 → Z2 → Z1 → Z0 constituent des sorties libres sur l’itinéraire de référence. Les deux portes
+ contrôlées possèdent lecteur RFID côté entrée, serrure et capteur d’ouverture ; un signal de sortie
+ identifiable est supposé disponible. Un capteur de présence en Z3 est facultatif. Aucun comptage exact des
+ occupants n’est revendiqué.
+
+ Frontières
+ Le système global comprend les équipements matériels, les badges et le logiciel central. La frontière du futur
+ cas d’utilisation est proposée autour du logiciel : les personnes et interfaces matérielles lui sont externes,
+ même si les équipements font partie du système global. Le badge passif n’est pas un acteur autonome.
+
+ Exclusions
+ Biométrie, vidéo intelligente, paiement, application mobile, gestion énergétique, cloud, protocoles réseau ou
+ matériels réels, cryptographie détaillée, anti-passback, suivi individuel, accès hors ligne par cache,
+ certification et commande réelle d’un système incendie. Sont également écartés du noyau : détection de
+ refus répétés, purge automatisée, recherche avancée, regroupement d’incidents et reprise distribuée. Ces
+ exclusions limitent les dépendances sans appauvrir les modèles UML.
+
+
+   Limite de sécurité : la lecture RFID identifie un badge, non une personne avec certitude. La vérification
+   logique de validité n’est pas une authentification cryptographique. Les moyens d’évacuation indépendants
+   restent une hypothèse physique à valider.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                        03
+<PARSED TEXT FOR PAGE: 4 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                    SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 04
+
+
+ Architecture fonctionnelle
+ Un serveur central regroupe les responsabilités logicielles ; les huit modules ne sont pas huit services
+ déployés distincts. Les échanges sont abstraits, sans API ni protocole imposé. Le matériel est représenté
+ comme équipement ou interface simulable.
+
+   Module                                    Responsabilité et échanges
+
+   ACC — Contrôle d’accès                    Reçoit identifiant, porte, sens et horaire ; consulte USR/ZON, décide, commande la
+                                             serrure et reçoit le résultat.
+
+   USR — Utilisateurs                        Gère comptes, badges et rôles ; fournit statut et droits à ACC.
+
+   ZON — Zones                               Décrit les zones et passages orientés, leurs droits et horaires ; fournit la politique
+                                             d’entrée.
+
+   SUR — Surveillance                        Reçoit ouverture, signal de sortie, disponibilité et éventuellement présence ; distingue
+                                             observation, anomalie et état inconnu.
+
+   ALM — Alarmes                             Crée une alarme pour une anomalie significative, notifie l’agent, commande le signal
+                                             sonore et suit le traitement.
+
+   ADM — Administration                      Contrôle les opérations de configuration et expose l’état général ; délègue les
+                                             données métier à USR/ZON.
+
+   TRA — Traçabilité                         Conserve et restitue les événements essentiels ; distingue commande, décision et
+                                             résultat.
+
+   URG — Urgences                            Applique priorité d’évacuation, suspension des entrées en urgence ou panne
+                                             affectante, puis reprise contrôlée.
+
+
+
+ Dépendances principales
+ USR et ZON → ACC ; matériel → SUR → ALM ; ADM → USR/ZON ; TRA reçoit les événements de chaque
+ module ; URG impose les priorités d’accès et de sécurité. Les interfaces administration et supervision
+ peuvent être de simples interfaces logiques, sans interface graphique développée.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                              04
+<PARSED TEXT FOR PAGE: 5 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                   SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 05
+
+
+ Équipements et profils
+   Équipement                                 Entrées / sorties et comportement
+
+   Lecteur et badge RFID                      Le lecteur transmet l’identifiant du badge et le passage concerné ; retour
+                                              autorisé/refusé si disponible. Un lecteur indisponible ne permet aucune nouvelle
+                                              entrée affectée.
+
+   Serrure électronique                       Reçoit verrouiller/déverrouiller ; retour d’état ou défaut. Pas de succès présumé sans
+                                              confirmation.
+
+   Capteur d’ouverture                        Indique ouvert/fermé ou état inconnu ; permet la détection d’ouverture prolongée.
+
+   Signal de sortie                           Événement de sortie libre associé à la porte ; sans information fiable, ne pas qualifier
+                                              systématiquement l’ouverture de forcée.
+
+   Capteur de présence (facultatif)           Indique présence/absence/inconnu en Z3 ; indication de présence inattendue hors
+                                              plage, pas d’identification.
+
+   Dispositif d’alarme                        Reçoit une commande de signalisation ; défaut signalé à l’agent si détectable.
+
+   Interface locale                           Relais abstrait des commandes et événements ; aucun droit d’accès en cache, aucune
+                                              décision d’autorisation autonome.
+
+
+
+ Profils humains préliminaires
+   Profil                                     Besoins / limites
+
+   Utilisateur autorisé                       Présenter son badge, recevoir une décision, sortir librement ; aucune administration
+                                              ni clôture d’alarme.
+
+   Administrateur                             Créer et modifier utilisateurs, badges, droits et paramètres ; consulter état et journal.
+                                              Ne traite les alarmes que s’il possède aussi l’habilitation agent.
+
+   Agent de sécurité                          Surveiller, acquitter et résoudre les alarmes, déclarer et terminer l’urgence, consulter
+                                              le journal ; pas de modification des droits sans habilitation administrative.
+
+ Les profils métier, rôles d’autorisation, acteurs UML et futures classes sont distincts. Une session opérateur habilitée est
+ supposée établie ; aucun mécanisme de connexion réel n’est exigé.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                             05
+<PARSED TEXT FOR PAGE: 6 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                               SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 06
+
+
+ Règles métier — accès et surveillance
+   ID / mod.                 Règle                                                                        Raison
+
+   RM-001 / ACC              Entrée contrôlée seulement si badge connu et actif, titulaire actif,         Refus par défaut.
+                             permission destination, horaire valide et éléments critiques disponibles.
+
+   RM-002 / USR              Identifiant unique non réattribué ; un titulaire par badge et au plus un     Éviter ambiguïtés.
+                             badge actif par titulaire.
+
+   RM-003 / USR              Révocation définitive ; remplacement après révocation de l’ancien            Perte et révocation.
+                             badge. Désactivation du titulaire bloque les nouvelles entrées.
+
+   RM-005 / ZON              Droits des rôles cumulés ; interdictions globales et restrictions horaires   Décision déterministe.
+                             priment.
+
+   RM-006 / ZON              Droit d’entrée lié au sens et à la zone destination ; sortie libre           Distinguer
+                             indépendante.                                                                entrée/sortie.
+
+   RM-007 / ACC              Une décision ouvre une seule fenêtre T_unlock ; nouvelle demande sur         Limiter exposition.
+                             passage occupé refusée. Commande seulement après autorisation.
+
+   RM-009 / ACC              Sans ouverture avant T_unlock, reverrouiller ; après fermeture,              Retour sécurisé.
+                             commander le verrouillage.
+
+   RM-010 / ACC              Porte sécurisée seulement si fermée et verrouillée avec informations         État fiable.
+                             valides ; défaut ou état inconnu n’est pas succès.
+
+   RM-011 / SUR              Ouverture au-delà de T_open (depuis l’ouverture observée) déclenche          Détecter porte
+                             une alarme.                                                                  ouverte.
+
+   RM-013 / SUR              Ouverture sans autorisation ni sortie identifiée ni dérogation urgence :     Éviter fausse alarme.
+                             anomalie suspecte ; contexte incomplet : état indéterminé, non preuve
+                             d’intrusion.
+
+ T_unlock et T_open sont des délais positifs de démonstration à convenir ; aucune performance réelle n’est revendiquée. Les
+ identifiants de V1.0 sont conservés sans renumérotation.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                          06
+<PARSED TEXT FOR PAGE: 7 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                  SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 07
+
+
+ Règles métier — traitement et sécurité
+   ID / mod.                 Règle                                                                           Raison
+
+   RM-014 / SUR              Si présence optionnelle retenue : présence valide hors plage en Z3              Ne pas confondre
+                             signale une anomalie ; mesure inconnue signale un défaut.                       preuve et mesure.
+
+   RM-015 / ALM              Chaque anomalie significative détectée produit une alarme                       Traitement simple.
+                             indépendante ; pas de regroupement ni de dossier incident séparé dans
+                             le noyau.
+
+   RM-016 / ALM              Deux priorités : urgente (danger humain déclaré) et normale (sûreté ou          Priorisation lisible.
+                             défaut technique). L’urgence prime ; ordre chronologique sinon.
+
+   RM-017 / ALM              Acquittement ≠ résolution. Agent habilité clôture après vérification de         Cycle de vie cohérent.
+                             disparition de la cause ; notification d’urgence reste active tant que
+                             danger déclaré.
+
+   RM-019 / ADM              Seul opérateur habilité modifie données valides ; droits nouveaux               Contrôle administratif.
+                             applicables aux demandes suivantes, sans interrompre une sortie
+                             nécessaire.
+
+   RM-021 / TRA              Enregistrer décisions, anomalies et actions pertinentes avec résultat           Audit minimal.
+                             connu ; en cas d’échec du journal signaler la lacune, sans inventer de
+                             trace ni bloquer l’évacuation.
+
+   RM-022 / TRA              Consultation par habilitation ; données personnelles minimales ; aucune         Intégrité et
+                             modification ordinaire des entrées.                                             confidentialité.
+
+   RM-023 / URG              Évacuation indépendante prioritaire. Urgence déclarée par agent :               Protection humaine.
+                             suspendre nouvelles entrées ordinaires et notifier ; intrusion seule ≠
+                             urgence.
+
+   RM-025 / URG              Serveur, liaison ou information critique indisponible : aucune nouvelle         Refus technique sûr.
+                             autorisation dans le périmètre affecté ; pas de cache local.
+
+   RM-026 / URG              Reprise après vérification disponibilité, états critiques et droits actuels ;   Reprise maîtrisée.
+                             fin d’urgence confirmée par agent ; alarmes non clôturées
+                             automatiquement.
+
+ Priorités : évacuation → urgence → refus technique → validité des droits → autorisation temporaire. L’échec du journal est
+ signalé, sans imposer de politique bloquante spécifique. RM-014 est conditionnelle (Should).
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                             07
+<PARSED TEXT FOR PAGE: 8 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                               SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 08
+
+
+ Scénarios — accès et administration
+ SC-001 — Accès autorisé
+ Participants : Utilisateur, lecteur, ACC, USR/ZON, serrure, capteur.
+ Précondition / déclencheur : Porte disponible et sécurisée ; présentation d’un badge.
+ Déroulement : Lire → vérifier les droits → autoriser → déverrouiller → constater ouverture puis fermeture → reverrouiller.
+ Alternative / exception : Pas d’ouverture avant T_unlock : reverrouiller ; retour inconnu : SC-010 ; ouverture prolongée :
+ SC-005.
+ Résultat / trace : Porte sécurisée si retours valides. Journal : décision, résultat et anomalie éventuelle.
+
+ SC-002 — Accès refusé
+ Participants : Utilisateur, lecteur, ACC, USR/ZON.
+ Précondition / déclencheur : Demande d’entrée contrôlée.
+ Déroulement : Vérifier ; refuser si badge inconnu/révoqué, titulaire inactif, permission absente ou horaire interdit ; ne pas
+ déverrouiller.
+ Alternative / exception : Passage occupé ou panne : refus technique. Aucun refus simple ne déclenche automatiquement
+ une alarme.
+ Résultat / trace : État de la porte inchangé par le refus. Journal : motif et résultat.
+
+ SC-016 — Création d’un utilisateur et attribution de badge
+ Participants : Administrateur, ADM, USR.
+ Précondition / déclencheur : Session habilitée ; demande de création.
+ Déroulement : Valider données et identifiant unique ; créer utilisateur, associer rôle et badge actif.
+ Alternative / exception : Doublon, rôle inconnu ou acteur non habilité : rejeter sans mutation.
+ Résultat / trace : Utilisateur et badge cohérents. Journal : création/attribution ou rejet.
+
+ SC-007 — Modification des droits ou révocation
+ Participants : Administrateur, ADM, USR/ZON.
+ Précondition / déclencheur : Compte ou badge existant ; demande habilitée.
+ Déroulement : Valider et modifier rôle/permission ou révoquer badge ; droits actualisés pour les demandes suivantes.
+ Alternative / exception : Données invalides : rejet ; remplacement : ancien badge révoqué avant activation du nouveau.
+ Résultat / trace : Nouvelle politique effective ; sortie indépendante. Journal : action et résultat.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                         08
+<PARSED TEXT FOR PAGE: 9 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                               SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 09
+
+
+ Scénarios — surveillance et alarmes
+ SC-004 — Ouverture non autorisée
+ Participants : Capteur, signal de sortie, SUR, ALM, agent.
+ Précondition / déclencheur : Porte surveillée ; ouverture constatée.
+ Déroulement : Comparer au contexte autorisé ; si ni fenêtre valide, ni sortie identifiée, ni urgence, signaler anomalie et créer
+ alarme.
+ Alternative / exception : Sortie identifiée : pas d’alarme d’intrusion ; information manquante : défaut/indéterminé ; urgence
+ : priorité évacuation.
+ Résultat / trace : Alarme active si suspicion ; porte non réputée sécurisée. Journal : observation, contexte et décision.
+
+ SC-005 — Porte maintenue ouverte
+ Participants : Capteur, SUR, ALM, agent.
+ Précondition / déclencheur : Ouverture constatée ; T_open dépassé.
+ Déroulement : Créer une alarme de sûreté normale ; notifier agent ; surveiller fermeture.
+ Alternative / exception : Fermeture avant seuil : pas d’alarme ; capteur indisponible : SC-010.
+ Résultat / trace : Alarme à traiter ; fermeture ne clôture pas automatiquement. Journal : ouverture prolongée et résultat.
+
+ SC-006 — Traitement d’une alarme
+ Participants : Agent, ALM, dispositif d’alarme, TRA.
+ Précondition / déclencheur : Anomalie détectée ; alarme active.
+ Déroulement : Notifier, acquitter, vérifier cause, intervenir, puis clôturer après résolution.
+ Alternative / exception : Cause persistante : maintenir alarme acquittée ; autre alarme indépendante reste visible ; urgence
+ active non effacée.
+ Résultat / trace : Alarme clôturée seulement après résolution. Journal : déclenchement, acquittement et clôture.
+
+
+   Choix de simplification : une alarme constitue l’objet suivi du déclenchement à la clôture. Le terme
+   incident désigne le fait traité, sans imposer un dossier ou une machine à états supplémentaire. La
+   présence inattendue est facultative et réutilise SC-004/SC-006 comme variante.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                        09
+<PARSED TEXT FOR PAGE: 10 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                             SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 10
+
+
+ Scénarios — urgence, reprise et journal
+ SC-009 — Déclaration d’urgence
+ Participants : Agent, URG, ALM, ACC.
+ Précondition / déclencheur : Agent habilité ; danger humain déclaré.
+ Déroulement : Passer en urgence, notifier, suspendre les nouvelles entrées ordinaires ; conserver la sortie mécanique libre.
+ Alternative / exception : Panne simultanée : mode urgence prioritaire ; aucune commande ne doit bloquer l’évacuation.
+ Résultat / trace : Urgence active jusqu’à confirmation de fin ; défauts restent connus. Journal : déclaration et fin si
+ disponibles.
+
+ SC-010 — Indisponibilité et retour normal
+ Participants : Équipement/serveur, SUR, ACC, URG, agent.
+ Précondition / déclencheur : Perte de liaison, état inconnu, panne ou coupure.
+ Déroulement : Détecter défaut, marquer indisponible, refuser les nouvelles entrées affectées ; maintenir sorties ; au retour
+ vérifier état, disponibilité et droits.
+ Alternative / exception : Défaut persistant : rester dégradé ; urgence en cours : ne pas quitter urgence ; fermeture
+ d’incident non automatique.
+ Résultat / trace : Reprise autorisée seulement si conditions remplies. Journal : défaut et reprise lorsque possible.
+
+ SC-014 — Consultation du journal
+ Participants : Agent ou administrateur, TRA.
+ Précondition / déclencheur : Session habilitée ; demande de consultation.
+ Déroulement : Afficher chronologiquement les faits essentiels (heure, source, type, résultat, identifiant si utile).
+ Alternative / exception : Accès non habilité : refuser ; journal indisponible : signaler, ne pas fabriquer de données.
+ Résultat / trace : Aucune modification des entrées. Journaliser uniquement l’échec ou action de sécurité pertinente.
+
+ Couverture des exceptions
+ SC-002 absorbe les anciens cas spécifiques de badge révoqué ; SC-007 absorbe la révocation isolée ;
+ SC-010 regroupe panne et reprise. Les variantes ne nécessitent pas chacune un diagramme de séquence.
+ SC-016 est nouveau car la création était auparavant seulement une variante d’administration.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                        10
+<PARSED TEXT FOR PAGE: 11 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                   SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 11
+
+
+ États significatifs et situations dégradées
+ Dimensions distinctes : position physique, verrouillage, disponibilité de l’équipement et mode global. Aucun
+ automate définitif n’est construit ici.
+
+   Élément                             États et événements significatifs
+
+   Porte / serrure                     Position : fermée, ouverte, inconnue. Verrou : verrouillé, déverrouillé, inconnu.
+                                       Autorisation temporaire, ouverture, fermeture et expiration déclenchent les évolutions ; un
+                                       retour invalide ne vaut pas succès.
+
+   Badge                               Actif, révoqué ; état inactif du titulaire indépendant. Révocation irréversible.
+
+   Alarme                              Active → acquittée → clôturée après résolution ; acquittement ne suffit pas.
+
+   Équipement                          Disponible / indisponible ; vérification requise au retour.
+
+   Système                             Normal / dégradé / urgence ; urgence prioritaire, défauts locaux conservés.
+
+
+   Situation                                  Réaction / trace / reprise
+
+   Badge inconnu, révoqué, droit              Refuser et tracer ; nouveau droit valide nécessaire.
+   absent
+
+   Porte bloquée, ouverture forcée ou         Signaler défaut/anomalie, alarme si significative ; agent vérifie avant clôture.
+   prolongée
+
+   Capteur, serrure, liaison ou serveur       Refus des entrées affectées, sortie indépendante ; tracer si possible ; vérifier états
+   indisponible ; coupure                     au retour.
+
+   Alarmes simultanées                        Conserver les alarmes distinctes ; urgence prioritaire ; aucune clôture implicite.
+
+   Urgence                                    Suspendre entrées ordinaires ; évacuation libre ; fin confirmée par agent.
+
+   Action administrative invalide /           Rejeter mutation invalide ; signaler lacune de trace, sans journal fictif ; évacuation
+   journal indisponible                       jamais bloquée.
+
+ Hypothèse physique : accès côté entrée protégé en panne (fail-secure lorsque approprié), sortie mécanique indépendante.
+ Aucun choix de matériel certifié ni validation réglementaire n’est réalisé.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                               11
+<PARSED TEXT FOR PAGE: 12 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 12
+
+
+ Besoins fonctionnels — noyau accès
+ M = Must Have ; S = Should Have. Les références numériques renvoient à RM-xxx et SC-xxx. Chaque besoin exprime un
+ résultat vérifiable, non une classe ou une signature.
+
+   ID                          P      Besoin et justification fonctionnelle                      RM             SC
+
+   BF-ACC-001                  M      Vérifier badge, titulaire, rôle, zone et horaire.          001,005,006    001,002
+
+   BF-ACC-002                  M      Autoriser/refuser ; ne commander qu’après décision         001,007,010    001,002
+                                      positive, avec résultat.
+
+   BF-ACC-003                  M      Gérer fenêtre et reverrouillage après expiration ou        007,009,010    001,005
+                                      fermeture.
+
+   BF-USR-001                  M      Créer, modifier et activer/désactiver les utilisateurs.    002,003,019    016,007
+
+   BF-USR-002                  M      Attribuer, remplacer et révoquer un badge.                 002,003,019    016,007,002
+
+   BF-USR-003                  M      Associer rôles et permissions aux utilisateurs.            005,019        016,007
+
+   BF-ZON-001                  M      Décrire zones et passages orientés et leurs politiques.    005,006,019    001,002,007
+
+   BF-ZON-003                  M      Appliquer restrictions horaires à l’entrée.                001,005        001,002
+
+   BF-SUR-001                  M      Recevoir ouverture, sortie et disponibilité ; distinguer   010,013,025    004,010
+                                      état inconnu.
+
+   BF-SUR-002                  M      Détecter ouverture suspecte et prolongée.                  011,013        004,005
+
+   BF-SUR-004                  S      Détecter présence inattendue, si capteur retenu.           014,015        004,006
+
+ Les besoins ACC sont la chaîne de décision ; USR/ZON alimentent les droits ; SUR fournit la détection des anomalies.
+ BF-SUR-004 est le seul Should retenu, conditionnel à la validation du groupe.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                      12
+<PARSED TEXT FOR PAGE: 13 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                               SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 13
+
+
+ Besoins fonctionnels — noyau supervision
+ M = Must Have ; S = Should Have. Les références numériques renvoient à RM-xxx et SC-xxx. Chaque besoin exprime un
+ résultat vérifiable, non une classe ou une signature.
+
+   ID                          P      Besoin et justification fonctionnelle                     RM             SC
+
+   BF-ALM-001                  M      Créer et prioriser les alarmes indépendantes ; notifier   015,016        004,005,006
+                                      agent.
+
+   BF-ALM-003                  M      Acquitter et clôturer après résolution vérifiée.          017            006
+
+   BF-ADM-001                  M      Autoriser et valider les mutations de configuration.      019,022        016,007
+
+   BF-ADM-003                  M      Consulter état général et défauts connus.                 010,025        010
+
+   BF-TRA-001                  M      Journaliser les décisions, anomalies et actions           021            001,002,004,00
+                                      pertinentes.                                                             6,007,009,010,0
+                                                                                                               16
+
+   BF-TRA-002                  M      Consulter chronologiquement les traces selon              022            014
+                                      habilitation.
+
+   BF-URG-001                  M      Déclarer urgence et suspendre les nouvelles entrées       023,017        009
+                                      ordinaires.
+
+   BF-URG-002                  M      Refuser nouvelles entrées affectées en panne ; sortie     023,025        009,010
+                                      indépendante.
+
+   BF-URG-003                  M      Vérifier conditions de reprise et confirmer fin           026            009,010
+                                      d’urgence.
+
+ ALM permet le traitement humain ; ADM protège les opérations ; TRA garantit une trace minimale ; URG définit les priorités
+ de protection. Les exclusions sont les Won’t Have de cette version ; aucun Could Have ne fait partie du noyau.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                     13
+<PARSED TEXT FOR PAGE: 14 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                  SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 14
+
+
+ Exigences non fonctionnelles et traçabilité
+   ID / qualité                               Exigence et vérification prévue
+
+   ENF-001 / Validité                         Chaque Must est couvert par au moins un scénario ; revue de la matrice.
+
+   ENF-002 / Fiabilité                        État critique inconnu ne produit jamais une autorisation ; examiner SC-002/010.
+
+   ENF-003 / Sûreté                           Sortie nécessaire indépendante de toute décision ; vérifier SC-009/010 et
+                                              hypothèse physique.
+
+   ENF-004 / Sécurité                         Mutation et consultation réservées aux profils habilités ; vérifier SC-007/014/016.
+
+   ENF-007 / Intégrité                        Références cohérentes et journal sans modification ordinaire ; vérifier
+                                              SC-007/014/016.
+
+   ENF-009 / Maintenabilité                   Responsabilités distinctes sans dépendance technique imposée ; revue du futur
+                                              diagramme de classes.
+
+   ENF-010 / Vérifiabilité                    Identifiants stables, scénarios traçables et squelette C++ compilable ; revue puis
+                                              compilation.
+
+ Les qualités sont adaptées de [R2, p. 3]. Pas de cible chiffrée de disponibilité ni de latence. Les vérifications sont
+ documentaires ou futures ; ni essais physiques ni certification.
+
+ Matrice synthétique (préparation des diagrammes)
+   Module         BF (suffixes)         RM                           SC                                     UML
+
+   ACC            001–003               001,007,009,010              001,002,005                            CU, CL, SQ, ET
+
+   USR            001–003               002,003,005,019              002,007,016                            CU, CL, SQ
+
+   ZON            001,003               001,005,006,019              001,002,007                            CU, CL, DP
+
+   SUR            001,002,004           010,011,013,014,025          004,005,006,010                        CL, SQ, ET, DP
+
+   ALM            001,003               015–017                      004–006                                CU, CL, SQ, ET
+
+   ADM            001,003               019,022,025                  007,010,016                            CU, CL
+
+   TRA            001,002               021,022                      001,002,004,006,007,009,010,0          CU, CL, SQ
+                                                                     14,016
+
+   URG            001–003               017,023,025,026              009,010                                CU, CL, SQ, ET, DP
+
+ CU : cas d’utilisation ; CL : classes ; SQ : séquence ; ET : états-transitions ; DP : déploiement. La matrice indique des liens à
+ vérifier, pas une obligation de créer un diagramme par ligne.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                             14
+<PARSED TEXT FOR PAGE: 15 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                 SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 15
+
+
+ Décisions et historique de révision
+   HD (V1.0)             Choix proposé / alternative écartée                                                    Statut
+
+   001–004               Petit bâtiment, Z0–Z3, RFID simple, droits par rôle/zone/horaire plutôt que            À valider
+                         biométrie ou politiques fines.
+
+   005–008               Centralisation sans cache, signal sortie, entrée protégée/sortie mécanique             À valider
+                         indépendante, urgence agent plutôt qu’alarme automatique.
+
+   009–010               Journal minimal, lacune signalée ; aucune purge, blocage spécifique ou buffer          À valider
+                         durable.
+
+   011–012               Deux délais de démonstration positifs ; seul Should : présence. Pas de seuils          À valider
+                         industriels.
+
+   013–016               Frontière logiciel ; squelette C++ ; session opérateur abstraite ; badge unique sans   À valider
+                         échéance automatique.
+
+   017                   Alarme indépendante, deux priorités et pas de dossier incident séparé.                 À valider
+
+   018                   Contraintes officielles [R1] : quatre familles, PDF, archive, délais et limites.       Imposée
+
+   019–020               StarUML et déploiement recommandé ; exclusions p. 3. Pas de composants                 Proposée
+                         artificiels.
+
+
+
+ Correspondance des identifiants révisés
+ Les identifiants non listés dans les catalogues V1.1 ne sont plus actifs ; aucune réattribution. Les références ci-dessous
+ indiquent les absorptions et retraits, pas de nouvelles obligations.
+
+   Famille             Absorptions / retraits de V1.0
+
+   RM                  004→003 ; 008→007/010 ; 018,028→017 ; 020,029→019 ; 024→023 ; 030→023/025/026 ;
+                       031→013. Retirées : 012,027,032.
+
+   SC                  003→002 ; 008→007 ; 011→010 ; 012→004/006 (option) ; 013→007/016 (variantes). Retirée : 015.
+                       Nouveau : 016.
+
+   BF                  ACC-004→URG-002, ACC-005→ACC-002 ; ZON-002/004→ZON-001/ADM-001 ;
+                       SUR-003→SUR-001 ; ALM-002/004→ALM-001 ; ADM-002→ADM-001 ; URG-004→URG-002. Retirés
+                       : USR-004/005, SUR-005, TRA-003/004, URG-005 (hors périmètre).
+
+   ENF                 005→002 ; 008→004/007 ; 012→010 ; 013→009. Retirées comme exigences distinctes : 006,011.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                      15
+<PARSED TEXT FOR PAGE: 16 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                                SECUREBUILDING • V1.1
+
+
+
+
+ ÉTAPE 01 / 16
+
+
+ Faisabilité, synthèse et validation
+ Le barème [R1, p. 3] privilégie la structure et les comportements : classes 30, cas d’utilisation 15,
+ séquence/communication 15, états 10, C++ 15, complément 5, justifications 10. Cible indicative : 15–20
+ classes, un CU, un CL, trois SQ (accès, alarme, urgence/panne), deux ou trois ET et un DP. Le nombre réel
+ découlera des besoins ; activité seulement si nécessaire, composants non retenu. Ne pas ajouter d’héritage
+ ou d’API pour illustrer artificiellement le cours.
+
+ Synthèse autonome pour le rapport final
+ SecureBuilding est un système centralisé de gestion de la sécurité d’un bâtiment, intégrant le logiciel et les équipements
+ physiques. Les entrées contrôlées reposent sur des badges RFID et des permissions liées aux rôles, aux zones et aux
+ horaires. Les lecteurs, serrures et capteurs fournissent les informations nécessaires aux décisions et à la surveillance.
+ L’administrateur configure les droits et les paramètres ; l’agent de sécurité traite les alarmes et gère les urgences. Un journal
+ conserve les décisions et événements essentiels. En cas de panne, les nouvelles entrées affectées sont refusées ; les sorties
+ nécessaires restent possibles indépendamment du logiciel. Le projet se limite à une modélisation UML cohérente et à un
+ squelette C++ compilable, sans mise en œuvre industrielle ni certification.
+
+ Checklist de validation collective
+ □ Confirmer topologie, trois profils, frontière logicielle et équipement minimal.
+ □ Confirmer droits, signal de sortie, évacuation indépendante et comportement en panne.
+ □ Approuver les deux délais symboliques, la politique d’alarme et le seul Should.
+ □ Relire les 20 RM, 10 SC, 20 BF, 7 ENF et les correspondances historiques.
+ □ Confirmer périmètre C++, choix des diagrammes et absence de fonctions superflues.
+
+   Étudiant                              Visa / observations                                                Date
+
+   1 — à renseigner                      ________________________                                           __________
+
+   2 — à renseigner                      ________________________                                           __________
+
+   3 — à renseigner                      ________________________                                           __________
+
+ Étape 02 : après validation, formaliser acteurs et exigences ; poursuivre le roadmap sans modifier implicitement les règles.
+ Revue fondée sur la V1.0 et ses références : pas de nouvelle revue exhaustive du cours, aucun test réel ni modèle UML
+ définitif. Statut : soumise à validation.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                         16

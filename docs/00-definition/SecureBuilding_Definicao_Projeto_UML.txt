@@ -1,0 +1,165 @@
+EXTRACTION TEXTUELLE DU PDF ORIGINAL — la mise en page, les illustrations et les tableaux doivent être vérifiés dans le PDF.
+
+<PARSED TEXT FOR PAGE: 1 / 3>
+ ISMIN 2A / MODÉLISATION UML / PROJET 2027
+
+
+
+ SecureBuilding
+ Definição preliminar do projeto • Système intelligent de gestion et de sécurisation d’un
+ bâtiment
+
+ 1. Proposta inicial de projeto
+ Proponho desenvolver um sistema centralizado de segurança predial que integre controle de acesso,
+ monitoramento de ambientes, gerenciamento de permissões e tratamento de incidentes.
+
+ 2. Funcionalidades propostas
+   Módulo                                     Funcionalidades
+
+   Contrôle d’accès                           Autenticação por badge RFID e validação de permissões
+
+   Gestion des utilisateurs                   Cadastro, identificação e atribuição de direitos de acesso
+
+   Gestion des zones                          Divisão do edifício em áreas com diferentes níveis de segurança
+
+   Surveillance                               Monitoramento de sensores de presença e abertura de portas
+
+   Gestion des alarmes                        Detecção, classificação e tratamento de incidentes
+
+   Administration                             Configuração de equipamentos e políticas de segurança
+
+   Traçabilité                                Histórico de acessos, eventos e alarmes
+
+   Gestion des urgences                       Procedimentos de emergência e liberação segura de saídas
+
+
+ 3. Arquitetura preliminar
+                                                              Bâtiment sécurisé
+
+                    Utilisateur                               Administrateur                            Agent sécurité
+
+
+
+                                                               Serveur central
+                                                             Gestion et supervision
+
+
+
+                     Contrôle                                     Gestion                                  Gestion
+                         d’accès                                 des alarmes                             des données
+
+
+
+                 Lecteur                         Serrure                          Capteurs                       Alarme
+                  RFID                         électronique                       de sécurité                    sonore
+
+                                                  Logiciel                     Matériel
+
+                              Arquitetura conceitual preliminar — ainda não constitui um diagrama UML formal.
+
+
+
+
+SecureBuilding / ISMIN 2A — UML / Definição preliminar                                                                    1
+<PARSED TEXT FOR PAGE: 2 / 3>
+ 4. Diagramas que proponho desenvolver
+ Considerando as exigências do professor e a natureza do projeto:
+
+   Diagrama                         Aplicação ao projeto                                        Pontuação
+
+   Cas d’utilisation                Atores e funcionalidades                                    15
+
+   Classes                          Estrutura completa do sistema                               30
+
+   Séquence                         Autenticação, acesso e tratamento de alarmes                15
+
+   États-transitions                Estados das portas e dos alarmes                            10
+
+   Déploiement                      Distribuição física dos equipamentos                        Complementar
+
+   Composants                       Arquitetura de software, se justificada                     Complementar
+
+   Activité                         Procedimentos de emergência, se necessário                  Complementar
+
+ O diagramme de déploiement é particularmente importante neste tema, pois o enunciado exige
+ explicitamente a consideração dos aspectos materiais e de software.
+
+ 5. Possíveis classes do sistema
+ Como ponto de partida, podemos considerar as seguintes entidades:
+
+  Infrastructure                                                 Gestion des accès
+  Batiment                                                       Utilisateur
+  Zone                                                           BadgeRFID
+  Porte                                                          Role
+  SerrureElectronique                                            Permission
+  LecteurRFID                                                    ControleurAcces
+
+  Surveillance                                                   Administration
+  Capteur                                                        SystemeSecurite
+  CapteurPresence                                                JournalEvenements
+  CapteurOuverture                                               Evenement
+  Alarme                                                         GestionnaireUtilisateurs
+  Incident                                                       GestionnaireAlarmes
+
+ Essas classes são candidatas iniciais, não uma definição definitiva. Posteriormente, verificaremos quais são
+ efetivamente necessárias e quais relações devem existir entre elas.
+
+
+
+
+SecureBuilding / ISMIN 2A — UML / Definição preliminar                                                          2
+<PARSED TEXT FOR PAGE: 3 / 3>
+ 6. Conceitos do curso que poderemos explorar
+ Esse tema é especialmente interessante porque permite utilizar naturalmente grande parte dos conceitos
+ apresentados no suporte teórico:
+ • Herança, polimorfismo e classes abstratas.
+ • Interfaces.
+ • Agregação e composição.
+ • Multiplicidades e navegabilidade.
+ • Associações e dependências.
+ • Fragmentos de sequência alt, opt, loop e par.
+ • Máquinas de estados, guardas e eventos.
+ • Estados compostos e concorrentes.
+ • Separação entre classes Dialogue, Contrôle e Entité.
+
+ Além disso, a utilização de RFID e sistemas embarcados é compatível com sua experiência anterior nessas
+ áreas.
+
+ 7. Roadmap do projeto
+ Progresso do projeto — etapas propostas para acompanhamento pelo grupo.
+
+         01       Definição das especificações funcionais
+
+         02       Identificação dos atores e requisitos
+
+         03       Diagramme de cas d’utilisation
+
+         04       Analyse du domaine
+
+         05       Diagramme de classes
+
+         06       Diagrammes de séquence
+
+         07       Diagrammes d’états-transitions
+
+         08       Diagrammes complémentaires
+
+         09       Geração e adequação do código C++
+
+         10       Compilação e validação cruzada
+
+         11       Relatório final em francês
+
+
+ Recomendação: não começar imediatamente pelos diagramas no StarUML. Primeiro, devemos elaborar um
+ cahier des charges fonctionnel suficientemente preciso, definindo o que o sistema faz, quem o utiliza, quais
+ equipamentos existem e como o sistema reage a cada situação.
+
+ As funcionalidades propostas acima constituem uma hipótese de concepção que ainda deverá ser validada
+ pelos três integrantes. A partir dela, construiremos todos os diagramas e o código C++ de forma coerente,
+ evitando retrabalho e contradições entre os entregáveis.
+
+
+
+
+SecureBuilding / ISMIN 2A — UML / Definição preliminar                                                          3

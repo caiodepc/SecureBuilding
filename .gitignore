@@ -1,0 +1,17 @@
+# C++ build outputs
+build/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+*.dll
+*.dylib
+# Editor and OS temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+.vscode/
