@@ -1,0 +1,969 @@
+EXTRACTION TEXTUELLE DU PDF ORIGINAL — consulter le PDF pour les tableaux et la mise en page.
+
+<PARSED TEXT FOR PAGE: 1 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                      SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ MINES SAINT-ÉTIENNE / ISMIN 2A
+
+
+ SecureBuilding
+ Diagramme de cas d’utilisation
+ Étape 03 — Version 1.0
+ Modèle fonctionnel de référence • Proposition pour validation collective
+
+
+
+   Référence                     Description
+
+   Sujet C                       Logiciel de gestion d’un bâtiment sécurisé (aspect matériel et logiciel)
+
+   Enseignement                  Modélisation UML — Florent Duchiron
+
+   Équipe                        Trois étudiants ; noms à renseigner
+
+   Échéance                      7 janvier 2027, avant 16 h 00 — dépôt e-campus
+
+   Entrées                       CdCF V1.1 ; Étape 02 V1.0
+
+   Livrables                     Diagramme vectoriel PDF/SVG, fiches textuelles, matrice et procédure StarUML
+
+   Statut                        Modèle proposé ; ni approbation collective ni ouverture dans StarUML vérifiées
+
+
+ Document de travail interne, distinct du rapport académique final.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                      01
+<PARSED TEXT FOR PAGE: 2 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                       SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 1. Objectif, références et périmètre
+ Cette étape transforme les neuf cas candidats de l’étape 02 en un diagramme global unique. Les quatre
+ acteurs, les 19 besoins actifs, les identifiants et les associations de référence sont conservés. Le modèle
+ présente le logiciel comme une boîte noire fonctionnelle ; il ne décrit ni son architecture interne, ni des
+ classes, ni des échanges techniques.
+
+   Réf.          Document / passages mobilisés
+
+   R1            Projets2027.pdf, p. 1–4 : contraintes, livrables, barème, sujet C.
+
+   R2            CoursUML_etudiant (1).pdf, diap. 98–118, 206 et 208 : frontière, acteurs, relations, scénarios, démarche.
+
+   R3            guide_starUML (1).pdf, p. 2–3, 10–12, 30–31 : vue Rational, outils, hiérarchie et export.
+
+   R4            SecureBuilding_Definicao_Projeto_UML(1).pdf, définition initiale, architecture et roadmap.
+
+   R5            SecureBuilding — CdCF V1.1, notamment règles, scénarios, exigences et hypothèses.
+
+   R6            SecureBuilding — Étape 02 V1.0, p. 4–11 : frontière, acteurs, BF, UC et matrices ; p. 13 : décisions ouvertes.
+
+
+ Priorité : R1, conventions R2/R3, décisions collectives explicites, R6, R5, R4. Les passages pertinents du cours et du guide
+ ont été relus sous forme textuelle ; les PDF R5 et R6 ont été extraits et comparés. Aucune approbation collective n’est
+ attestée.
+
+ Contraintes académiques
+ Rapport final PDF : 1 500 mots maximum et 200 mots maximum par explication de diagramme. Les
+ quatre types obligatoires sont cas d’utilisation, classes, séquence ou communication et états-transitions.
+ Le déploiement est pertinent pour ce sujet matériel-logiciel. Le code demandé est un squelette C++
+ compilable, pas un produit industriel. Le présent document interne ne relève pas du plafond de 1 500
+ mots.
+
+ Revue des changements depuis R6
+
+   Élément                        Décision et justification
+
+   ACT-04                         Conservé : rôle externe d’échange des équipements ; ni nouveau contrôleur ni service interne.
+                                  Sa réalisation concrète reste à valider.
+
+   UC-001 à UC-009                Intitulés et associations inchangés. Aucun besoin nouveau.
+
+   BF-SUR-004 / RM-014            Toujours différés ; aucune présence optionnelle réintroduite.
+
+   Relations                      Associations simples uniquement, comme dans R6.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                          02
+<PARSED TEXT FOR PAGE: 3 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                    SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 2. Frontière et acteurs
+ Le rectangle porte le nom « Logiciel SecureBuilding ». Le système global inclut le bâtiment et son
+ matériel, mais le sujet du diagramme est exclusivement le logiciel. Les acteurs humains et le rôle
+ d’interface matérielle sont extérieurs au sujet. Le serveur qui héberge le logiciel, ses traitements et ses
+ données internes ne sont pas des acteurs.
+
+   Identifiant / acteur                 Nature               Interaction et justification
+
+   ACT-01                               Humain ; accès       Demande une entrée via badge et obtient une décision. Ne
+   Utilisateur du bâtiment                                   modifie pas les droits.
+
+   ACT-02                               Humain ;             Gère comptes, badges, rôles, politiques et paramètres ; consulte
+   Administrateur                       administration       l’état et le journal.
+
+   ACT-03                               Humain ;             Reçoit anomalies, traite alarmes, consulte état et historique,
+   Agent de sécurité                    exploitation         déclare et termine l’urgence.
+
+   ACT-04                               Matériel ; échange   Rôle commun des interfaces lecteur, serrure, capteur
+   Interface des équipements            externe              d’ouverture, signal de sortie et alarme. Transmet observations et
+                                                             retours ; reçoit commandes. Aucun droit autonome.
+
+
+ ACT-04 décrit un rôle d’interaction et non un équipement physique unique : différentes instances
+ d’interface peuvent jouer ce rôle. Cette abstraction permet de conserver un diagramme unique sans
+ masquer les éléments matériels, qui seront distingués dans les futurs modèles appropriés.
+
+ Exclusions et classement
+ Le badge est un support passif ; la porte, la zone, le journal et l’alarme métier sont des éléments du
+ domaine, non des acteurs supplémentaires. Les visiteurs et chercheurs partagent le rôle d’accès selon
+ leurs permissions. Le temps est un mécanisme interne de détection ; le système incendie indépendant
+ reste hors périmètre. Aucun acteur « Serveur » ou « Base de données » n’est ajouté.
+
+ Selon R2 (diap. 103), l’utilisateur et l’agent exploitent les fonctions principales ; l’administrateur assure
+ les fonctions administratives. La participation principale ou de soutien dans un cas (P/S) est précisée dans
+ les tableaux : elle ne crée pas de hiérarchie de permissions. Une personne peut jouer plusieurs rôles sans
+ généralisation d’acteur.
+
+ Règles de sûreté conservées
+ La sortie mécanique indépendante et le signal de sortie identifiable restent des hypothèses à valider. Le
+ logiciel ne garantit pas la sécurité incendie ni le comportement physique en coupure électrique. Une
+ absence de retour critique est un état inconnu, jamais une preuve de verrouillage.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                      03
+<PARSED TEXT FOR PAGE: 4 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                    SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 3. Catalogue des cas d’utilisation
+   UC / intitulé                             Objectif                             ACT      BF couverts (suffixes)
+
+   UC-001                                    Décider l’entrée et gérer la         01, 04   ACC-001, ACC-002, ACC-003,
+   Accéder à une zone sécurisée              fenêtre de passage.                           ZON-001, ZON-003, TRA-001,
+                                                                                           URG-001, URG-002
+
+   UC-002                                    Maintenir comptes, badges et         02       USR-001, USR-002, USR-003,
+   Gérer les utilisateurs et leurs           attributions de rôles.                        ADM-001, TRA-001
+   badges
+
+   UC-003                                    Définir passages, politiques,        02       USR-003, ZON-001, ZON-003,
+   Configurer les zones et les règles        horaires et paramètres.                       ADM-001, TRA-001
+   de sécurité
+
+   UC-004                                    Traiter observations et              03, 04   SUR-001, SUR-002, ALM-001,
+   Surveiller les accès et signaler les      anomalies ; signaler les                      TRA-001
+   anomalies                                 alarmes.
+
+   UC-005                                    Acquitter et clôturer après          03, 04   ALM-001, ALM-003, TRA-001
+   Traiter une alarme                        résolution vérifiée.
+
+   UC-006                                    Afficher le dernier état connu et    02, 03   ADM-003
+   Consulter l’état de sécurité              les défauts.
+
+   UC-007                                    Consulter les traces                 02, 03   TRA-001, TRA-002
+   Consulter l’historique des                chronologiques autorisées.
+   événements
+
+   UC-008                                    Déclarer, notifier, suspendre les    03, 04   ALM-001, TRA-001, URG-001,
+   Gérer une situation d’urgence             entrées et terminer l’urgence.                URG-002, URG-003
+
+   UC-009                                    Détecter le défaut et vérifier les   03, 04   SUR-001, ALM-001, TRA-001,
+   Gérer une indisponibilité et la           conditions de reprise.                        URG-002, URG-003
+   reprise
+
+
+ ACT : suffixes des identifiants ACT-01 à ACT-04 ; BF : suffixes des identifiants BF-… La couverture est fonctionnelle, pas
+ nécessairement une ellipse par exigence. Les descriptions détaillent les variantes.
+
+ Relations retenues
+ Les 16 associations pleines, sans flèche, indiquent une participation effective. Aucune inclusion : la
+ vérification du badge et la journalisation sont des étapes internes, non des objectifs indépendants.
+ Aucune extension : le refus, la révocation ou la panne sont des variantes ou exceptions. Aucune
+ généralisation : les rôles ne sont pas des spécialisations fonctionnelles. Ce choix applique R2, diap.
+ 110–115, sans imposer de relation artificielle.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                      04
+<PARSED TEXT FOR PAGE: 5 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                              SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 4. Diagramme global
+                                                                      ACT-02
+                                                                 Administrateur
+
+
+
+
+                      Logiciel SecureBuilding
+                                                                                       UC-002               UC-003
+                               UC-006                  UC-007
+                                                                                     Gérer les       Configurer les zones
+                          Consulter l’état     Consulter l’historique
+                                                                                   utilisateurs et      et les règles
+                            de sécurité          des événements
+                                                                                   leurs badges          de sécurité
+
+
+                                                                      UC-004
+                                                          Surveiller les accès
+                                                       et signaler les anomalies
+
+
+                                                                      UC-005
+                                                           Traiter une alarme
+
+
+                                                                      UC-008
+      Agent de
+      sécurité                                             Gérer une situation
+        ACT-03                                                 d’urgence                                                     Interface des
+                                                                                                                             équipements
+                                                                                                                                ACT-04
+
+                                                                      UC-009
+                                                       Gérer une indisponibilité
+                                                             et la reprise
+
+
+
+                                                                      UC-001
+                                                                Accéder à une
+                                                                zone sécurisée
+
+
+
+
+                                                                  Utilisateur du
+                                                                    bâtiment
+                                                                      ACT-01
+
+
+
+
+ Figure 1 — Sujet logiciel, quatre rôles externes et neuf cas d’utilisation. Les identifiants sont des repères de traçabilité et
+ les liens ne représentent aucun ordre chronologique. Export vectoriel indépendant fourni (PDF/SVG).
+
+ Lecture du modèle
+ Les fonctions administratives et de consultation sont regroupées visuellement en haut ; les fonctions de
+ surveillance et de sûreté partagées entre agent et équipements au centre ; l’accès physique en bas. La
+ disposition n’introduit aucun paquetage, sous-système ni relation supplémentaire.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                                 05
+<PARSED TEXT FOR PAGE: 6 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                    SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 5. Associations et matrice des interactions
+   Cas d’utilisation                                                       ACT-01          ACT-02      ACT-03         ACT-04
+
+   UC-001 — Accéder à une zone sécurisée                                   P               —           —              S
+
+   UC-002 — Gérer les utilisateurs et leurs badges                         —               P           —              —
+
+   UC-003 — Configurer les zones et les règles de sécurité                 —               P           —              —
+
+   UC-004 — Surveiller les accès et signaler les anomalies                 —               —           S              P
+
+   UC-005 — Traiter une alarme                                             —               —           P              S
+
+   UC-006 — Consulter l’état de sécurité                                   —               P           P              —
+
+   UC-007 — Consulter l’historique des événements                          —               P           P              —
+
+   UC-008 — Gérer une situation d’urgence                                  —               —           P              S
+
+   UC-009 — Gérer une indisponibilité et la reprise                        —               —           S              P
+
+
+ P = participant principal dans le cas ; S = participant de soutien ou destinataire participant ; — = absence d’interaction
+ directe. Cette matrice n’est pas une matrice d’habilitation.
+
+ Justification des liens (liste exhaustive par acteur)
+
+   Source               Relation              Cibles                       Justification
+
+   ACT-01               Association           UC-001                       Présente badge et reçoit la décision via l’interface.
+
+   ACT-02               Association           UC-002, 003, 006, 007        Initie gestion des comptes, configuration et
+                                                                           consultations.
+
+   ACT-03               Association           UC-004, 005, 006, 007,       Reçoit notifications, intervient, consulte et gère
+                                              008, 009                     urgence/reprise.
+
+   ACT-04               Association           UC-001, 004, 005, 008, 009   Transmet observations/retours et exécute
+                                                                           commandes de passage et de signalisation.
+
+
+ Total : 1 + 4 + 6 + 5 = 16 associations. UC-006 et UC-007 consultent les données connues du logiciel ; aucune
+ interrogation matérielle synchrone n’est imposée. L’utilisateur affecté par une urgence/panne ne participe pas directement
+ à UC-008/009 : sa demande est traitée par UC-001.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                        06
+<PARSED TEXT FOR PAGE: 7 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                          SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 6. Descriptions fonctionnelles
+ UC-001 — Accéder à une zone sécurisée
+
+   Élément                    Description
+
+   Acteurs                    ACT-01, ACT-04
+
+   Objectif                   Obtenir une décision d’entrée et, si elle est positive, permettre un passage temporaire.
+
+   Préconditions              Passage contrôlé identifié ; logiciel en mesure de traiter la demande. Le cas ne présuppose pas un
+                              badge valide.
+
+   Déclencheur                Présentation du badge (ACT-01), transmise par ACT-04.
+
+   Nominal                    Identifier le badge et le titulaire ; vérifier état, permission de destination, horaire et disponibilité ;
+                              autoriser, commander le déverrouillage, constater le résultat matériel ; observer ouverture et
+                              fermeture puis commander le reverrouillage et vérifier le retour ; tracer décision et résultat.
+
+   Alternatives               Badge inconnu/révoqué, titulaire inactif, droit absent ou horaire interdit : refuser, sans ordre de
+                              déverrouillage. Si aucune ouverture avant T_unlock, demander le reverrouillage. Passage déjà
+                              occupé : refus technique.
+
+   Exceptions                 Urgence ou défaut critique : aucune nouvelle entrée affectée ; retour matériel inconnu : ne pas
+                              déclarer la porte sécurisée ; ouverture prolongée traitée par UC-004. Sorties nécessaires
+                              indépendantes.
+
+   Postconditions             Accès refusé ou fenêtre accordée ; porte sécurisée seulement si fermeture et verrouillage
+                              confirmés ; trace si journal disponible.
+
+   Références                 SC-001, SC-002, SC-005 ; RM-001, 005, 006, 007, 009, 010, 021, 023, 025.
+
+   BF                         ACC-001, ACC-002, ACC-003, ZON-001, ZON-003, TRA-001, URG-001, URG-002
+
+
+ UC-002 — Gérer les utilisateurs et leurs badges
+
+   Élément                    Description
+
+   Acteurs                    ACT-02
+
+   Objectif                   Maintenir les comptes, badges et attributions de rôles.
+
+   Préconditions              Session administrateur habilitée pour une mutation effective.
+
+   Déclencheur                Demande de création, modification, activation, désactivation, attribution, remplacement ou
+                              révocation.
+
+   Nominal                    Valider les données et identifiants ; réaliser l’opération demandée ; appliquer les rôles associés ;
+                              tracer l’action et son résultat.
+
+   Alternatives               Remplacement : révoquer l’ancien badge avant d’activer le nouveau ; désactivation : refuser les
+                              nouvelles demandes.
+
+   Exceptions                 Données invalides, doublon ou habilitation absente : aucune mutation ; journal indisponible :
+                              signaler la lacune.
+
+   Postconditions             Compte et badge cohérents ; droits actualisés pour les demandes suivantes.
+
+   Références                 SC-016, SC-007 ; RM-002, 003, 005, 019, 021, 022.
+
+   BF                         USR-001, USR-002, USR-003, ADM-001, TRA-001
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                              07
+<PARSED TEXT FOR PAGE: 8 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                        SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 6. Descriptions fonctionnelles — suite
+ UC-003 — Configurer les zones et les règles de sécurité
+
+   Élément                    Description
+
+   Acteurs                    ACT-02
+
+   Objectif                   Définir zones, passages, politiques et paramètres nécessaires.
+
+   Préconditions              Session administrateur habilitée.
+
+   Déclencheur                Demande de configuration ou modification.
+
+   Nominal                    Valider zone de destination, sens du passage, permissions, horaires, association d’équipements et
+                              délais symboliques ; enregistrer la configuration ; tracer le résultat.
+
+   Alternatives               Modification des droits applicable aux demandes suivantes ; la sortie indépendante est conservée.
+
+   Exceptions                 Paramètre invalide, équipement incohérent ou absence d’habilitation : rejeter sans mutation.
+
+   Postconditions             Configuration cohérente, utilisable par le contrôle d’accès.
+
+   Références                 SC-007 ; RM-005, 006, 019, 021, 022.
+
+   BF                         USR-003, ZON-001, ZON-003, ADM-001, TRA-001
+
+
+ UC-004 — Surveiller les accès et signaler les anomalies
+
+   Élément                    Description
+
+   Acteurs                    ACT-03, ACT-04
+
+   Objectif                   Détecter les anomalies de porte et signaler les alarmes.
+
+   Préconditions              Passage surveillé ; logiciel disponible pour traiter les observations.
+
+   Déclencheur                Réception d’une observation d’ouverture, fermeture ou sortie ; dépassement interne de T_open.
+
+   Nominal                    Corréler l’observation au contexte de passage ; détecter une ouverture sans autorisation ni sortie
+                              identifiée ni dérogation urgence, ou une ouverture prolongée ; créer une alarme indépendante ;
+                              notifier l’agent et commander la signalisation si disponible ; journaliser.
+
+   Alternatives               Sortie identifiée ou ouverture autorisée : pas d’alarme d’intrusion ; fermeture avant T_open : pas
+                              d’alarme prolongée. L’urgence donne priorité à l’évacuation.
+
+   Exceptions                 Information manquante : défaut/état indéterminé, non preuve d’intrusion ; UC-009. Si le logiciel
+                              est indisponible, notification et trace non garanties.
+
+   Postconditions             Anomalie et alarme enregistrées si détectées ; état de porte actualisé, alarme à traiter
+                              séparément.
+
+   Références                 SC-004, SC-005, SC-006 ; RM-010, 011, 013, 015, 016, 021, 025.
+
+   BF                         SUR-001, SUR-002, ALM-001, TRA-001
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                         08
+<PARSED TEXT FOR PAGE: 9 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                        SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 6. Descriptions fonctionnelles — suite
+ UC-005 — Traiter une alarme
+
+   Élément                    Description
+
+   Acteurs                    ACT-03, ACT-04
+
+   Objectif                   Prendre en charge une alarme et clôturer après résolution.
+
+   Préconditions              Alarme active ; agent habilité.
+
+   Déclencheur                Notification reçue ou sélection d’une alarme.
+
+   Nominal                    Consulter l’alarme priorisée ; acquitter ; vérifier et traiter la cause ; clôturer seulement après
+                              résolution ; actualiser la signalisation si nécessaire ; tracer les actions.
+
+   Alternatives               Cause persistante : maintenir l’alarme acquittée ; autres alarmes indépendantes restent visibles.
+
+   Exceptions                 Clôture non habilitée ou cause non résolue : refuser. Une urgence active ne peut être effacée par
+                              acquittement.
+
+   Postconditions             Alarme acquittée ou clôturée selon résultat ; aucune clôture implicite par fermeture de porte.
+
+   Références                 SC-006 ; RM-015, 016, 017, 021.
+
+   BF                         ALM-001, ALM-003, TRA-001
+
+
+ UC-006 — Consulter l’état de sécurité
+
+   Élément                    Description
+
+   Acteurs                    ACT-02, ACT-03
+
+   Objectif                   Afficher l’état de sécurité et les défauts connus.
+
+   Préconditions              Session administrateur ou agent habilitée.
+
+   Déclencheur                Demande de consultation de l’état.
+
+   Nominal                    Afficher les derniers états connus des zones, portes, équipements et défauts ; identifier
+                              explicitement les informations indisponibles.
+
+   Alternatives               Une donnée ancienne ou inconnue n’est pas assimilée à un état sécurisé.
+
+   Exceptions                 Session non habilitée : refuser ; logiciel inaccessible : consultation indisponible.
+
+   Postconditions             Aucune mutation ; état consulté avec limites explicites.
+
+   Références                 BF-ADM-003 ; RM-010, 025 ; SC-010 (contexte de défaut, pas de scénario de consultation distinct
+                              dans E01).
+
+   BF                         ADM-003
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                           09
+<PARSED TEXT FOR PAGE: 10 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                           SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 6. Descriptions fonctionnelles — suite
+ UC-007 — Consulter l’historique des événements
+
+   Élément                    Description
+
+   Acteurs                    ACT-02, ACT-03
+
+   Objectif                   Consulter les traces significatives par ordre chronologique.
+
+   Préconditions              Session administrateur ou agent habilitée.
+
+   Déclencheur                Demande de consultation du journal.
+
+   Nominal                    Afficher les faits essentiels : date/heure, source, type, résultat et identifiant si utile ; ne permettre
+                              aucune modification ordinaire.
+
+   Alternatives               Journal vide : afficher une liste vide, sans inventer de trace.
+
+   Exceptions                 Accès non habilité : refuser ; journal indisponible : signaler ; tracer uniquement échec/action de
+                              sécurité pertinente si possible.
+
+   Postconditions             Historique consulté sans mutation.
+
+   Références                 SC-014 ; RM-021, 022.
+
+   BF                         TRA-001, TRA-002
+
+
+ UC-008 — Gérer une situation d’urgence
+
+   Élément                    Description
+
+   Acteurs                    ACT-03, ACT-04
+
+   Objectif                   Suspendre les nouvelles entrées ordinaires en urgence et permettre une fin contrôlée.
+
+   Préconditions              Agent habilité ; logiciel disponible pour enregistrer la déclaration.
+
+   Déclencheur                Déclaration d’un danger humain par l’agent.
+
+   Nominal                    Passer en urgence, notifier et signaler si disponible ; suspendre les nouvelles entrées ordinaires ;
+                              préserver l’évacuation indépendante ; lorsque l’agent confirme la fin, vérifier les états critiques et
+                              reprendre seulement si les conditions le permettent ; tracer.
+
+   Alternatives               Intrusion seule ne constitue pas une urgence ; panne simultanée : urgence prioritaire et défaut
+                              conservé. Si la fin est confirmée mais un défaut persiste, rester dégradé.
+
+   Exceptions                 Commande indisponible ou serveur hors service : ne pas promettre une action matérielle ou une
+                              trace ; mécanismes physiques indépendants nécessaires. Une autorisation déjà en cours reste un
+                              point de validation.
+
+   Postconditions             Urgence active jusqu’à confirmation ; retour normal uniquement si conditions remplies ; alarmes
+                              non clôturées automatiquement.
+
+   Références                 SC-009, SC-010 ; RM-015, 016, 017, 021, 023, 025, 026.
+
+   BF                         ALM-001, TRA-001, URG-001, URG-002, URG-003
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                             10
+<PARSED TEXT FOR PAGE: 11 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                          SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 6. Descriptions fonctionnelles — suite
+ UC-009 — Gérer une indisponibilité et la reprise
+
+   Élément                    Description
+
+   Acteurs                    ACT-03, ACT-04
+
+   Objectif                   Protéger les entrées affectées par un défaut et contrôler la reprise.
+
+   Préconditions              Équipement connu ; surveillance active si le logiciel est disponible.
+
+   Déclencheur                Signal de défaut, perte de communication détectée par le logiciel ou retour d’état.
+
+   Nominal                    Marquer la disponibilité et les états critiques inconnus ; refuser les nouvelles entrées affectées ;
+                              notifier l’agent si possible ; au retour, vérifier disponibilité, états et droits actuels avant reprise ;
+                              tracer si possible.
+
+   Alternatives               Défaut persistant : rester dégradé ; urgence en cours : ne pas quitter urgence. Aucun cache de
+                              droits autonome.
+
+   Exceptions                 Serveur totalement indisponible : aucune nouvelle décision du serveur, journal et notification non
+                              garantis ; à son retour, reconstituer uniquement les états connus.
+
+   Postconditions             Reprise ordinaire si vérifications satisfaites ; fin d’urgence exige confirmation de l’agent ; alarmes
+                              non clôturées automatiquement.
+
+   Références                 SC-010, SC-009 ; RM-010, 015, 016, 021, 023, 025, 026.
+
+   BF                         SUR-001, ALM-001, TRA-001, URG-002, URG-003
+
+
+ Conventions communes aux fiches
+ Les fiches reprennent SC-001/002/004/005/006/007/009/010/014/016 de R5 et les précisions de R6. Le
+ nominal, les alternatives et les exceptions décrivent un ensemble de scénarios possibles ; un scénario au
+ sens du cours fixe un déroulement particulier (diap. 116). Les délais T_unlock et T_open restent
+ symboliques. Les sessions opérateur sont abstraites ; ni écran, ni protocole, ni algorithme ne sont
+ imposés. Les traces ne sont garanties que lorsque le journal est disponible.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                                  11
+<PARSED TEXT FOR PAGE: 12 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                     SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 7. Matrice de traçabilité
+ Les identifiants et liens de R6, p. 11, sont conservés. Directe : objectif représenté ; interne :
+ comportement d’un cas ; transversale : plusieurs cas. Les références ACT ci-dessous incluent les rôles
+ concernés indirectement, comme R6. La matrice des associations (section 5) décrit uniquement les
+ participations effectives.
+
+   Exigence                   UC                            ACT         Couverture           RM                SC
+
+   BF-ACC-001                 UC-001                        01, 04      Interne              001,005,006       001,002
+
+   BF-ACC-002                 UC-001                        01, 04      Directe              001,007,010       001,002
+
+   BF-ACC-003                 UC-001                        01, 04      Interne              007,009,010       001,005
+
+   BF-USR-001                 UC-002                        02          Directe              002,003,019       016,007
+
+   BF-USR-002                 UC-002                        02          Directe              002,003,019       016,007,002
+
+   BF-USR-003                 UC-002, UC-003                02          Directe              005,019           016,007
+
+   BF-ZON-001                 UC-003, UC-001                02, 01,     Directe +            005,006,019       001,002,007
+                                                            04          interne
+
+   BF-ZON-003                 UC-001, UC-003                01, 02,     Interne +            001,005           001,002
+                                                            04          directe
+
+   BF-SUR-001                 UC-004, UC-009                04, 03      Directe              010,013,025       004,010
+
+   BF-SUR-002                 UC-004                        04, 03      Interne              011,013           004,005
+
+   BF-ALM-001                 UC-004, UC-005, UC-008,       04, 03      Transversale         015,016           004,005,006
+                              UC-009
+
+   BF-ALM-003                 UC-005                        03, 04      Directe              017               006
+
+   BF-ADM-001                 UC-002, UC-003                02          Transversale         019,022           016,007
+
+   BF-ADM-003                 UC-006                        02, 03      Directe              010,025           010
+
+   BF-TRA-001                 UC-001, UC-002, UC-003,       01, 02,     Transversale         021               001,002,004,005
+                              UC-004, UC-005, UC-007,       03, 04                                             ,006,007,009,01
+                              UC-008, UC-009                                                                   0,016
+
+   BF-TRA-002                 UC-007                        02, 03      Directe              022               014
+
+   BF-URG-001                 UC-008, UC-001                03, 04,     Directe +            023,017           009
+                                                            01          interne
+
+   BF-URG-002                 UC-009, UC-001, UC-008        04, 03,     Transversale         023,025           009,010
+                                                            01
+
+   BF-URG-003                 UC-008, UC-009                03, 04      Directe              026               009,010
+
+   BF-SUR-004                 —                             —           Hors périmètre       014, 015          004, 006
+                                                                                                               (option)
+
+ RM et SC sont des suffixes à trois chiffres ; les références renvoient à R5. BF-SUR-004 reste différé et son identifiant
+ réservé.
+
+ Calcul de couverture
+ 19/19 = 100 % des BF actifs de R6 sont rattachés à au moins un UC et à un comportement décrit dans
+ les fiches. Le besoin optionnel différé est exclu du dénominateur. Les sept ENF sont transversales ;
+ aucune ellipse n’est créée pour elles. Cette couverture documentaire ne vaut ni validation d’exécution ni
+ certification de sûreté.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                     12
+<PARSED TEXT FOR PAGE: 13 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                       SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 8. Reproduction dans StarUML
+ Procédure fondée sur le guide du cours, p. 2–3, 11–12, 30–31. Elle s’applique à une installation de
+ StarUML disposant des outils décrits. Les intitulés de menus peuvent varier selon la version. Aucun projet
+ .mdj préexistant n’a été fourni et StarUML n’est pas disponible dans l’environnement de génération ;
+ aucun fichier natif non vérifié n’est fabriqué.
+
+ A. Créer le sujet et les éléments
+ 1. Ouvrir le projet existant s’il existe ; sinon utiliser File / New from Template / Rational (guide p. 2).
+ Enregistrer le projet sous SecureBuilding_E03_UseCase.mdj avec la commande d’enregistrement de la
+ version installée.
+
+ 2. Dans Model Explorer, ouvrir la vue UseCaseView par double-clic comme au guide p. 11. Réutiliser le
+ diagramme de cette vue s’il existe ; sinon créer un Use Case Diagram dans cette vue via la commande
+ d’ajout de diagramme de la version installée.
+
+ 3. Dans Toolbox, utiliser UseCaseSubject pour tracer le rectangle et le nommer « Logiciel SecureBuilding
+ ». Utiliser Actor quatre fois à l’extérieur du rectangle et Use Case neuf fois à l’intérieur. Nommer les
+ éléments d’après le tableau suivant (le préfixe ID peut être intégré au nom pour la traçabilité).
+
+   Élément             Type StarUML              Nom à saisir                                              Parent
+
+   Sujet               UseCaseSubject            Logiciel SecureBuilding                                   UseCaseView
+
+   ACT-01              Actor                     Utilisateur du bâtiment                                   UseCaseView
+
+   ACT-02              Actor                     Administrateur                                            UseCaseView
+
+   ACT-03              Actor                     Agent de sécurité                                         UseCaseView
+
+   ACT-04              Actor                     Interface des équipements                                 UseCaseView
+
+   UC-001              Use Case                  Accéder à une zone sécurisée                              Logiciel
+                                                                                                           SecureBuilding
+
+   UC-002              Use Case                  Gérer les utilisateurs et leurs badges                    Logiciel
+                                                                                                           SecureBuilding
+
+   UC-003              Use Case                  Configurer les zones et les règles de sécurité            Logiciel
+                                                                                                           SecureBuilding
+
+   UC-004              Use Case                  Surveiller les accès et signaler les anomalies            Logiciel
+                                                                                                           SecureBuilding
+
+   UC-005              Use Case                  Traiter une alarme                                        Logiciel
+                                                                                                           SecureBuilding
+
+   UC-006              Use Case                  Consulter l’état de sécurité                              Logiciel
+                                                                                                           SecureBuilding
+
+   UC-007              Use Case                  Consulter l’historique des événements                     Logiciel
+                                                                                                           SecureBuilding
+
+   UC-008              Use Case                  Gérer une situation d’urgence                             Logiciel
+                                                                                                           SecureBuilding
+
+   UC-009              Use Case                  Gérer une indisponibilité et la reprise                   Logiciel
+                                                                                                           SecureBuilding
+
+
+ 4. Dans Model Explorer, déplacer chaque cas sous le UseCaseSubject si nécessaire (glisser-déposer, guide p. 12). Vérifier
+ que les acteurs restent hors du sujet ; la position visuelle seule ne suffit pas. Le diagramme reste dans UseCaseView.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                       13
+<PARSED TEXT FOR PAGE: 14 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                      SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 8. Reproduction dans StarUML — suite
+ B. Construire les relations
+ 5. Choisir Association dans Toolbox ; cliquer-glisser depuis l’acteur vers le cas cible. Répéter pour
+ chacune des 16 lignes ci-dessous. Laisser les liens sans flèche, sans multiplicité imposée et sans
+ stéréotype artificiel. Aucune relation Include, Extend ou Generalization à créer (guide p. 30).
+
+   Source                   Outil StarUML                  Destination                Propriétés
+
+   ACT-01                   Association                    UC-001                     Sans flèche / simple
+
+   ACT-02                   Association                    UC-002                     Sans flèche / simple
+
+   ACT-02                   Association                    UC-003                     Sans flèche / simple
+
+   ACT-02                   Association                    UC-006                     Sans flèche / simple
+
+   ACT-02                   Association                    UC-007                     Sans flèche / simple
+
+   ACT-03                   Association                    UC-004                     Sans flèche / simple
+
+   ACT-03                   Association                    UC-005                     Sans flèche / simple
+
+   ACT-03                   Association                    UC-006                     Sans flèche / simple
+
+   ACT-03                   Association                    UC-007                     Sans flèche / simple
+
+   ACT-03                   Association                    UC-008                     Sans flèche / simple
+
+   ACT-03                   Association                    UC-009                     Sans flèche / simple
+
+   ACT-04                   Association                    UC-001                     Sans flèche / simple
+
+   ACT-04                   Association                    UC-004                     Sans flèche / simple
+
+   ACT-04                   Association                    UC-005                     Sans flèche / simple
+
+   ACT-04                   Association                    UC-008                     Sans flèche / simple
+
+   ACT-04                   Association                    UC-009                     Sans flèche / simple
+
+
+ C. Contrôler et exporter
+ 6. Vérifier les véritables extrémités des associations dans Model Explorer / Property Editor ; contrôler les
+ types et les parents, sans doublons. Conserver les ID dans le nom ou la documentation des éléments.
+ Reproduire la disposition de la figure 1 en évitant les croisements et la superposition des libellés.
+
+ 7. Enregistrer le .mdj. Le guide p. 31 indique File / Print to PDF et File / Export Diagram as / JPEG(s) ;
+ utiliser la commande disponible dans la version installée. Vérifier que le PDF exporté reste lisible et
+ correspond à la figure. Le SVG fourni est un dessin vectoriel de référence, non un export natif StarUML.
+ 8. Fermer puis rouvrir le projet .mdj dans StarUML, contrôler l’éditabilité, les 4 acteurs, 9 UC, 16 associations et la
+ hiérarchie. Cette vérification manuelle reste à faire par le groupe.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                      14
+<PARSED TEXT FOR PAGE: 15 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                    SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 9. Préparation des étapes suivantes
+ Analyse du domaine (étape 04)
+ Les fiches mettent en évidence : utilisateur, badge, rôle, permission, zone, passage, porte, équipement de
+ sécurité, événement, alarme et journal. Il s’agit d’un vocabulaire métier à analyser, pas d’une liste de
+ classes définitives. Le terme incident désigne le fait traité par l’alarme, sans imposer un dossier distinct.
+ Aucune association, multiplicité, opération ou hiérarchie de classes n’est définie.
+
+ Modélisation comportementale à venir
+
+   Cas de référence                  Comportement                               Diagramme à envisager
+
+   UC-001 / SC-001,002               Demande, décision, action et retour        Séquence : accès accepté/refusé ;
+                                     matériel ; alternatives de refus.          états-transitions : porte et verrouillage
+                                                                                (dimensions distinctes).
+
+   UC-004/005 /                      Détection d’une anomalie, notification,    Séquence : anomalie et traitement ;
+   SC-004,005,006                    acquittement puis clôture.                 états-transitions : alarme.
+
+   UC-008/009 / SC-009,010           Urgence, indisponibilité, contrôle de la   Séquence représentative urgence/panne ; état
+                                     reprise.                                   global si nécessaire.
+
+   UC-002/003/006/007                Gestion et consultation usuelles.          Fiches suffisantes à ce stade ; pas de séquence
+                                                                                systématique.
+
+
+ Le déploiement décrira le serveur et les équipements physiques, en distinguant leurs responsabilités. Aucun diagramme
+ de composants ni d’activité n’est imposé par ce modèle.
+
+ Justification pour le rapport final
+ Le diagramme prend pour sujet le logiciel SecureBuilding afin de distinguer ses fonctions des
+ équipements physiques du bâtiment. Trois rôles humains couvrent l’accès, l’administration et la
+ supervision de sécurité. Un rôle matériel externe représente les interfaces qui transmettent les
+ observations et exécutent les commandes, sans introduire de contrôleur autonome. Les neuf cas
+ d’utilisation regroupent les objectifs métier et couvrent les dix-neuf exigences actives. Les opérations de
+ lecture du badge, de vérification des droits et de journalisation restent internes aux scénarios. Les refus et
+ défauts sont décrits comme des alternatives ou exceptions, sans multiplier les ellipses. Les seize
+ associations représentent uniquement des participations effectives ; aucune relation include, extend ou
+ généralisation n’est nécessaire dans le périmètre retenu. Cette abstraction préserve la lisibilité et la
+ cohérence avec les futurs modèles structurels et comportementaux, tout en limitant la complexité du
+ squelette C++.
+ Nombre de mots (séparation par espaces) : 139. Limite officielle : 200 mots.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                     15
+<PARSED TEXT FOR PAGE: 16 / 16>
+ISMIN 2A / MODÉLISATION UML                                                                         SECUREBUILDING • ÉTAPE 03 / V1.0
+
+
+
+
+ 10. Revue de conformité et validation
+   Indicateur                                         Valeur                     Contrôle
+
+   Acteurs humains / non humains                      3/1                        R6 conservé ; rôle matériel explicite.
+
+   Cas / associations                                 9 / 16                     Matrice et dessin issus du même catalogue.
+
+   Include / extend / généralisations                 0/0/0                      Aucune relation artificielle.
+
+   Diagrammes produits                                1                          PDF et SVG du même modèle.
+
+   BF actifs couverts                                 19 / 19 (100 %)            Matrice et fiches ; 1 besoin différé hors calcul.
+
+   ENF                                                7                          Conservées, non converties en ellipses.
+
+
+ Contrôles effectués et limites
+ Vérification des identifiants et des 16 associations par comparaison avec R6 ; contrôle de la couverture
+ des 19 BF et des neuf UC ; conformité sémantique du sujet et des rôles ; revue du dessin vectoriel et de
+ sa lisibilité. Le modèle ne présume pas l’existence d’un réseau, d’une base de données externe ou d’un
+ contrôleur autonome. La hiérarchie Model Explorer et l’éditabilité .mdj ne sont pas testées : elles doivent
+ être vérifiées dans StarUML. Aucun essai physique ni code C++ n’a été réalisé.
+
+ Décisions restant à valider
+
+   Décision                  À approuver par les trois étudiants
+
+   D02-01                    Frontière logicielle et rôle ACT-04 ; préciser ultérieurement les interfaces réelles.
+
+   D02-02                    Report BF-SUR-004 et RM-014 ; pas de capteur de présence actif.
+
+   D02-03                    Neuf cas et seize associations ; absence de liens artificiels.
+
+   D02-04                    Sortie indépendante, signal fiable, délais symboliques et conduite d’un passage déjà autorisé lors
+                             d’une urgence.
+
+   D02-05                    Socle V1.1, droits, journal minimal, session abstraite et reprise.
+
+
+ Checklist collective
+ □ Approuver frontière, rôles et périmètre ; confirmer les hypothèses D02-01 à D02-05.
+ □ Reproduire le modèle StarUML ; contrôler types, parents, associations et réouverture du .mdj.
+ □ Relire les fiches et les 19 BF ; vérifier les variantes et la priorité de l’évacuation.
+ □ Vérifier le rendu PDF dans le rapport, la justification et le budget de mots.
+ □ Versionner le modèle éditable et les exports ; valider collectivement avant l’étape 04.
+
+ Conclusion : modèle fonctionnel proposé, prêt à être reproduit et discuté. L’analyse du domaine ne
+ débute qu’après validation de cette base.
+
+
+
+
+Document interne de conception | À valider par le groupe                                                                             16
